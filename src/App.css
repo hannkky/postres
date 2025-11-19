@@ -1,38 +1,322 @@
-.App {
-  text-align: center;
+:root {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #f5f5f7;
+  background-color: #050505;
+  line-height: 1.5;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #050505 0%, #121212 55%, #050505 100%);
   min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.hero {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: 2rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: #b3ff17;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  margin: 0 0 0.5rem;
+}
+
+.muted {
+  color: #9ea0a8;
+}
+
+.muted.small {
+  font-size: 0.85rem;
+}
+
+.favorites-preview {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+}
+
+.favorites-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.chip-action {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #f5f5f7;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.favorites-preview ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0;
+}
+
+.favorites-preview li {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.2rem 0.35rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.favorites-preview li.selected {
+  border: 1px solid #b3ff17;
+}
+
+.favorites-preview li button {
+  background: transparent;
+  border: none;
+  color: #f5f5f7;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.chip-pill {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+
+.chip-remove {
+  font-weight: 700;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  padding: 0.65rem 1rem;
+  margin: 2rem 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.search-bar input:focus {
+  outline: none;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #9ea0a8;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.error-box {
+  background: rgba(255, 83, 83, 0.08);
+  border: 1px solid rgba(255, 83, 83, 0.4);
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  margin: 1rem 0 0.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.dessert-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dessert-card.selected {
+  border-color: #b3ff17;
+  transform: translateY(-4px);
+}
+
+.dessert-card .thumb {
+  height: 160px;
+  overflow: hidden;
+}
+
+.dessert-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  padding: 1rem 1.2rem 2.2rem;
+}
+
+.favorite-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  border: none;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.5);
+  color: #f5f5f7;
+  transition: transform 0.2s ease;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.05);
+}
+
+.favorite-btn.active {
+  background: rgba(255, 105, 180, 0.22);
+}
+
+.empty-state {
+  margin-top: 2rem;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  color: #9ea0a8;
+}
+
+button.cta {
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  border: none;
+  background: #b3ff17;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 1.5rem;
+  z-index: 50;
 }
 
-.App-link {
-  color: #61dafb;
+.modal-card {
+  width: min(900px, 90vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #0d0d0f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  position: relative;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5f5f7;
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.recipe-panel {
+  margin-top: 0;
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  background: transparent;
+  border: none;
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 1.5rem;
+}
+
+.recipe-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-body {
+  padding: 0;
+}
+
+.ingredients {
+  list-style: disc;
+  color: #f5f5f7;
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  gap: 0.25rem;
+  display: grid;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   }
-  to {
-    transform: rotate(360deg);
+  .recipe-panel {
+    grid-template-columns: 1fr;
   }
 }
